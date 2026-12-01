@@ -2,6 +2,8 @@
 
 上游在 RTX 4070 Ti 12 GB 上评测了 SimpleVLN Qwen3-VL 4B RL 的 FP16、AWQ W4A16 和 GPTQ W4A16。本次在独占的 RTX A6000 48 GB 上复用同一服务、数值内核配置和评测方法。上游基准提交为 `b20b56e`（2026 年 11 月 21 日），下文的上游数据均来自该版本。[上游量化总结，第 4 节](quantization_summary_20261121.md) · [本次配置、未舍入数据和证据摘要](amax_w4a16_reproduction_20261201.json)
 
+九组同百条的横向比较、两端复制和六组裁剪移植见[扩展实验总表](amax_extension_comparison_20261201.md)。
+
 ## 1　模型、输入与运行配置
 
 三组共用 LMDeploy 0.11.1、PyTorch 2.5.1+cu121、Transformers 4.57.6 和 Triton 3.1.0。batch、TP、DP 均为 1，视觉编码和 KV cache 使用 FP16，KV cache 为 64 块 × 64 token。W4A16 使用 4 bit 分组权重、FP16 激活，分组大小为 128。AWQ 与 GPTQ 分别量化，再转换为服务所需的权重布局。
