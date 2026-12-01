@@ -1,0 +1,1250 @@
+{
+  "upstream_commit": "b20b56e83f5d783887a84978b810b9d1b5f74a1e",
+  "hardware": {
+    "local": "RTX A6000 48 GB",
+    "upstream": "RTX 4070 Ti 12 GB"
+  },
+  "local_gpu_exclusive": true,
+  "runtime_versions": {
+    "lmdeploy": "0.11.1",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "triton": "3.1.0"
+  },
+  "sources": {
+    "reports/navigation_latency_system_confirmation_reverse_v1_audit_20261120.json": "0e1dae0723eaa6d80a77edaec18b254a5fe197386692426c74d5081dab224352",
+    "reports/navigation_latency_replay_native_oldnew_v1_audit_20261120.json": "2acc3d4000d406b86962099f5cf9df469846fa9c7866e758355444e412aec2c4",
+    "data/baseline/navigation_repair_20261112/original100.json": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+    "data/baseline/navigation_repair_20261112/subset20.json": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882",
+    "checks/run_navigation_precision_diagnostic.py": "5f8be04ae9b9b78461a8b7c3762b77ae637203d527e1e99c88d6f62a36a27caf",
+    "checks/simplevln_policy.py": "e73eb87dfa0946a42fc9b8efb4e1911ac41e382478a0ace24e5e5e19cd8132bc",
+    "checks/navigation_precision_quality.py": "afd82ed59c1abf753f0eac3e4b75e71aef2bb3d6a43b7bdc980ff14274973605",
+    "checks/run_navigation_repair_checked.py": "0e2596e3c61c41d4050108c2a21db65b794e90545cd20f5fca52e592472b12a5",
+    "setup/reproduction/latency_20261120/native20/02_fp16_inprocess2.json": "9ffb49ea14441733ed611124202fecb576ed807442b4f563b16490755ef93a5e",
+    "setup/reproduction/latency_20261120/native20/01_awq_w4a16_inprocess2.json": "a445cc74329c1cabb900da1b8caa264991a62624e1e123e6b19981d01ab3d2c2",
+    "setup/reproduction/latency_20261120/native20/00_gptq_w4a16_inprocess2.json": "460d72ffd0f6493fe437dd65deb648c3bb2d1016ffc4c770202f21f796518cbf"
+  },
+  "calibration": {
+    "all_local_tensor_hashes_verified": 32,
+    "teacher_tensor_matches": 0,
+    "local_jpeg_references": 232,
+    "teacher_jpeg_matches": 0,
+    "logical_samples": 32
+  },
+  "weights": {
+    "gptq_w4a16": {
+      "local_sha256": "c129302ef241694229bb42f8f0a49c1fdb6dde6c674f0f28cd045477f70174a8",
+      "upstream_sha256": "2479144ad32b5209cfb7f3b0927d863492e2894cc742603a2567c2802e99260f",
+      "config_sha256": "fc18ed52e9298aa32ce48b06e33ab058020de2487534eff9a45455f3e7bd2351"
+    },
+    "awq_w4a16": {
+      "local_sha256": "c7bbc2087b74e29dbea67f70c212cb58522c56883e9d7eea952383cf161002c9",
+      "upstream_sha256": "31d1c12dba3cbaace283cccf5be23337555f0383a3c4390e6270d2a9230414db",
+      "config_sha256": "fc18ed52e9298aa32ce48b06e33ab058020de2487534eff9a45455f3e7bd2351"
+    },
+    "fp16": {
+      "local_sha256": "b72a10c2b89a78f43c3c8bb05c4495b7d76dee85ec79f7125d9d795302aaa54b",
+      "upstream_sha256": "b72a10c2b89a78f43c3c8bb05c4495b7d76dee85ec79f7125d9d795302aaa54b",
+      "config_sha256": "8c129761080666a7970e3bf3612c88e5ec64936a1fa8e92c821acc4e32c6c061"
+    }
+  },
+  "fixed": {
+    "gptq_w4a16_inprocess2": {
+      "session": {
+        "group": "gptq_w4a16",
+        "label": "gptq_w4a16_inprocess2",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "uni",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "2",
+          "PROJECT2_LATENCY_INPROCESS": "1"
+        }
+      },
+      "verified_source_files": 17,
+      "audit": {
+        "result_sha256": "d374d29184842b1569c57f8c7c802013c721fb9a9911d9f52d0c4553a362e8a3",
+        "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.4066601749509573,
+            "prefill_language_ms_p50": 75.9741439819336,
+            "prefill_vision_ms_p50": 22.5546236038208,
+            "decode_model_ms_per_actual_forward_p50": 10.810056845347086,
+            "http_total_s_p95": 0.41771157681941984,
+            "decode_forwards_total": 180
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.3321137259995339,
+            "prefill_language_ms_p50": 83.53279876708984,
+            "prefill_vision_ms_p50": 31.410688400268555,
+            "decode_model_ms_per_actual_forward_p50": 7.509649766816033,
+            "http_total_s_p95": 0.36826276264978325,
+            "decode_forwards_total": 180
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.0643956419080496,
+            "prefill_language_ms_p50": 75.52864074707031,
+            "prefill_vision_ms_p50": 22.483455657958984,
+            "decode_model_ms_per_actual_forward_p50": 10.617605537176132,
+            "http_total_s_p95": 1.076902629248798,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.8330553920000057,
+            "prefill_language_ms_p50": 83.75244903564453,
+            "prefill_vision_ms_p50": 31.442224502563477,
+            "decode_model_ms_per_actual_forward_p50": 7.51069825142622,
+            "http_total_s_p95": 0.9115531416000522,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.7792694009840488,
+            "prefill_language_ms_p50": 293.29664611816406,
+            "prefill_vision_ms_p50": 107.7765121459961,
+            "decode_model_ms_per_actual_forward_p50": 11.248594601949057,
+            "http_total_s_p95": 0.8219429671764373,
+            "decode_forwards_total": 180
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.7404965604996505,
+            "prefill_language_ms_p50": 349.0483093261719,
+            "prefill_vision_ms_p50": 137.94611358642578,
+            "decode_model_ms_per_actual_forward_p50": 8.195767203966776,
+            "http_total_s_p95": 0.7663312008001412,
+            "decode_forwards_total": 180
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.4512093849480152,
+            "prefill_language_ms_p50": 293.6017761230469,
+            "prefill_vision_ms_p50": 107.62137603759766,
+            "decode_model_ms_per_actual_forward_p50": 11.113771997392178,
+            "http_total_s_p95": 1.475610452517867,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.2694423474999894,
+            "prefill_language_ms_p50": 348.84043884277344,
+            "prefill_vision_ms_p50": 137.98400115966797,
+            "decode_model_ms_per_actual_forward_p50": 8.187412265688181,
+            "http_total_s_p95": 1.3040958397004032,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    },
+    "awq_w4a16_inprocess2": {
+      "session": {
+        "group": "awq_w4a16",
+        "label": "awq_w4a16_inprocess2",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "uni",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "2",
+          "PROJECT2_LATENCY_INPROCESS": "1"
+        }
+      },
+      "verified_source_files": 17,
+      "audit": {
+        "result_sha256": "71cbc4b707478e18b2d5231e6acabe00b5f446e8451412bde17cb9043a7e35d6",
+        "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.4011182654649019,
+            "prefill_language_ms_p50": 75.14521789550781,
+            "prefill_vision_ms_p50": 22.385071754455566,
+            "decode_model_ms_per_actual_forward_p50": 10.73312356736925,
+            "http_total_s_p95": 0.40662189312279223,
+            "decode_forwards_total": 180
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.3310237470004722,
+            "prefill_language_ms_p50": 83.49286651611328,
+            "prefill_vision_ms_p50": 31.414783477783203,
+            "decode_model_ms_per_actual_forward_p50": 7.524099508921305,
+            "http_total_s_p95": 0.3547104327501529,
+            "decode_forwards_total": 180
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.0595752093940973,
+            "prefill_language_ms_p50": 75.47443008422852,
+            "prefill_vision_ms_p50": 22.33955192565918,
+            "decode_model_ms_per_actual_forward_p50": 10.585585184395313,
+            "http_total_s_p95": 1.0683091431856155,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.8234373724999386,
+            "prefill_language_ms_p50": 83.54406356811523,
+            "prefill_vision_ms_p50": 31.406208038330078,
+            "decode_model_ms_per_actual_forward_p50": 7.512905988842249,
+            "http_total_s_p95": 0.8574910116995852,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.776352172717452,
+            "prefill_language_ms_p50": 291.2154541015625,
+            "prefill_vision_ms_p50": 107.3623046875,
+            "decode_model_ms_per_actual_forward_p50": 11.21940713458591,
+            "http_total_s_p95": 0.7844995213672519,
+            "decode_forwards_total": 180
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.7386954244998378,
+            "prefill_language_ms_p50": 348.78924560546875,
+            "prefill_vision_ms_p50": 137.8124771118164,
+            "decode_model_ms_per_actual_forward_p50": 8.175723605685764,
+            "http_total_s_p95": 0.7740705843498744,
+            "decode_forwards_total": 180
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.4450331199914217,
+            "prefill_language_ms_p50": 291.357177734375,
+            "prefill_vision_ms_p50": 107.67052841186523,
+            "decode_model_ms_per_actual_forward_p50": 11.029925018548965,
+            "http_total_s_p95": 1.4538310868665576,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.2629117219998989,
+            "prefill_language_ms_p50": 348.84043884277344,
+            "prefill_vision_ms_p50": 137.9594268798828,
+            "decode_model_ms_per_actual_forward_p50": 8.171346984803677,
+            "http_total_s_p95": 1.2853536753000299,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    },
+    "fp16_inprocess2": {
+      "session": {
+        "group": "fp16",
+        "label": "fp16_inprocess2",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "uni",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "2",
+          "PROJECT2_LATENCY_INPROCESS": "1"
+        }
+      },
+      "verified_source_files": 15,
+      "audit": {
+        "result_sha256": "c239a28821d6895f5a5cf4db27604ce1b892d3ad2c24b7a1cdbe7a54942e481c",
+        "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.412017397582531,
+            "prefill_language_ms_p50": 61.65761756896973,
+            "prefill_vision_ms_p50": 22.403584480285645,
+            "decode_model_ms_per_actual_forward_p50": 12.533865796195137,
+            "http_total_s_p95": 0.4170707980170846,
+            "decode_forwards_total": 180
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.5046473535003315,
+            "prefill_language_ms_p50": 79.58271789550781,
+            "prefill_vision_ms_p50": 31.30838394165039,
+            "decode_model_ms_per_actual_forward_p50": 17.223654217190216,
+            "http_total_s_p95": 0.5279560540003331,
+            "decode_forwards_total": 180
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.1464724149554968,
+            "prefill_language_ms_p50": 61.23206329345703,
+            "prefill_vision_ms_p50": 22.461952209472656,
+            "decode_model_ms_per_actual_forward_p50": 12.505897738039494,
+            "http_total_s_p95": 1.1655028827488423,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.4489193489998797,
+            "prefill_language_ms_p50": 79.44843292236328,
+            "prefill_vision_ms_p50": 31.428095817565918,
+            "decode_model_ms_per_actual_forward_p50": 17.223758965730667,
+            "http_total_s_p95": 1.478233521349921,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.7542977314442396,
+            "prefill_language_ms_p50": 239.57453155517578,
+            "prefill_vision_ms_p50": 108.98687744140625,
+            "decode_model_ms_per_actual_forward_p50": 12.95395917362637,
+            "http_total_s_p95": 0.7609172541648149,
+            "decode_forwards_total": 180
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.8804032425000514,
+            "prefill_language_ms_p50": 322.1222381591797,
+            "prefill_vision_ms_p50": 138.20260620117188,
+            "decode_model_ms_per_actual_forward_p50": 17.84607378641764,
+            "http_total_s_p95": 0.8985849584000789,
+            "decode_forwards_total": 180
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.495912354439497,
+            "prefill_language_ms_p50": 239.1162872314453,
+            "prefill_vision_ms_p50": 108.38425827026367,
+            "decode_model_ms_per_actual_forward_p50": 12.915137514472008,
+            "http_total_s_p95": 1.5181790312752128,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.8454828875001112,
+            "prefill_language_ms_p50": 322.1381072998047,
+            "prefill_vision_ms_p50": 138.24978637695312,
+            "decode_model_ms_per_actual_forward_p50": 17.830731749534607,
+            "http_total_s_p95": 1.891579059800142,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    },
+    "gptq_w4a16_mp16": {
+      "session": {
+        "group": "gptq_w4a16",
+        "label": "gptq_w4a16_mp16",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "mp",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "16"
+        }
+      },
+      "verified_source_files": 16,
+      "audit": {
+        "result_sha256": "9f3ed28f73ba10d57d4d9c0281414396fadebb149d87768703c7fd4acd4543c6",
+        "launch_sha256": "e5b99f2444210ed36ebe5ec4a462660d01503aeebd0e0996903f8d1ba531b83f"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.4881979674100876,
+            "prefill_language_ms_p50": 75.95622253417969,
+            "prefill_vision_ms_p50": 22.444031715393066,
+            "decode_model_ms_per_actual_forward_p50": 10.577998995780945,
+            "http_total_s_p95": 0.5065334446728229,
+            "decode_forwards_total": 320
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.3520843539999987,
+            "prefill_language_ms_p50": 83.53587341308594,
+            "prefill_vision_ms_p50": 31.319551467895508,
+            "decode_model_ms_per_actual_forward_p50": 7.505624510347843,
+            "http_total_s_p95": 0.35632941005042085,
+            "decode_forwards_total": 320
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.0439183712005615,
+            "prefill_language_ms_p50": 76.31820678710938,
+            "prefill_vision_ms_p50": 22.445568084716797,
+            "decode_model_ms_per_actual_forward_p50": 10.528270229697227,
+            "http_total_s_p95": 1.048858286254108,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.7912069740000334,
+            "prefill_language_ms_p50": 83.41964721679688,
+            "prefill_vision_ms_p50": 31.400352478027344,
+            "decode_model_ms_per_actual_forward_p50": 7.50755550339818,
+            "http_total_s_p95": 0.7983893567003179,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 2.975360816344619,
+            "prefill_language_ms_p50": 293.3253173828125,
+            "prefill_vision_ms_p50": 108.35507202148438,
+            "decode_model_ms_per_actual_forward_p50": 10.998994007706642,
+            "http_total_s_p95": 3.0251949863508343,
+            "decode_forwards_total": 320
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.5568010660003893,
+            "prefill_language_ms_p50": 349.6847381591797,
+            "prefill_vision_ms_p50": 143.96160125732422,
+            "decode_model_ms_per_actual_forward_p50": 8.180465042591095,
+            "http_total_s_p95": 1.6283206491002147,
+            "decode_forwards_total": 320
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 3.535211244598031,
+            "prefill_language_ms_p50": 293.1251220703125,
+            "prefill_vision_ms_p50": 108.36838150024414,
+            "decode_model_ms_per_actual_forward_p50": 10.950043961405754,
+            "http_total_s_p95": 3.604435978643596,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 2.02369784550001,
+            "prefill_language_ms_p50": 348.95411682128906,
+            "prefill_vision_ms_p50": 137.9035186767578,
+            "decode_model_ms_per_actual_forward_p50": 8.179667755961418,
+            "http_total_s_p95": 2.0470437973497155,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    },
+    "awq_w4a16_mp16": {
+      "session": {
+        "group": "awq_w4a16",
+        "label": "awq_w4a16_mp16",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "mp",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "16"
+        }
+      },
+      "verified_source_files": 16,
+      "audit": {
+        "result_sha256": "dfb9c0f256bb858c7d32848178208305a88acc7664c1368ac90fdee4435c0c88",
+        "launch_sha256": "37a59383c3e1912bb0054b3df90764cdaee0002492653f6e30e29107336b2f62"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.488876698538661,
+            "prefill_language_ms_p50": 75.82115173339844,
+            "prefill_vision_ms_p50": 22.430208206176758,
+            "decode_model_ms_per_actual_forward_p50": 10.540279552340508,
+            "http_total_s_p95": 0.5001342426985502,
+            "decode_forwards_total": 320
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.3572393254999042,
+            "prefill_language_ms_p50": 83.42784118652344,
+            "prefill_vision_ms_p50": 31.328767776489258,
+            "decode_model_ms_per_actual_forward_p50": 7.530578009784222,
+            "http_total_s_p95": 0.7741395559004551,
+            "decode_forwards_total": 320
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.0373229794204235,
+            "prefill_language_ms_p50": 76.43904113769531,
+            "prefill_vision_ms_p50": 22.373263359069824,
+            "decode_model_ms_per_actual_forward_p50": 10.46980295330286,
+            "http_total_s_p95": 1.053650851547718,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.7947254635000718,
+            "prefill_language_ms_p50": 83.50515365600586,
+            "prefill_vision_ms_p50": 31.320063591003418,
+            "decode_model_ms_per_actual_forward_p50": 7.506346493959427,
+            "http_total_s_p95": 0.7999425236997922,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 2.9492508061230183,
+            "prefill_language_ms_p50": 291.9403533935547,
+            "prefill_vision_ms_p50": 108.45542526245117,
+            "decode_model_ms_per_actual_forward_p50": 10.931341007351875,
+            "http_total_s_p95": 3.002196168527007,
+            "decode_forwards_total": 320
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.574781509999866,
+            "prefill_language_ms_p50": 349.18348693847656,
+            "prefill_vision_ms_p50": 144.01996612548828,
+            "decode_model_ms_per_actual_forward_p50": 8.190077528357506,
+            "http_total_s_p95": 1.6460820829497151,
+            "decode_forwards_total": 320
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 3.5217534340918064,
+            "prefill_language_ms_p50": 291.98541259765625,
+            "prefill_vision_ms_p50": 108.06321716308594,
+            "decode_model_ms_per_actual_forward_p50": 10.89114474505186,
+            "http_total_s_p95": 3.54029004573822,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 2.0267438729997593,
+            "prefill_language_ms_p50": 349.3478546142578,
+            "prefill_vision_ms_p50": 138.15128326416016,
+            "decode_model_ms_per_actual_forward_p50": 8.186360713094473,
+            "http_total_s_p95": 2.3964899138505182,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    },
+    "fp16_mp16": {
+      "session": {
+        "group": "fp16",
+        "label": "fp16_mp16",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "mp",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "16"
+        }
+      },
+      "verified_source_files": 14,
+      "audit": {
+        "result_sha256": "144250ad7b9338fc05fdb31513f1362bd3c92c51918752348273f12412acf361",
+        "launch_sha256": "56620a8f69fbbec70b78258639b2094d6cf8713d00a7d942b0448a0d953dceb4"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.5055201798677444,
+            "prefill_language_ms_p50": 61.58540916442871,
+            "prefill_vision_ms_p50": 22.353023529052734,
+            "decode_model_ms_per_actual_forward_p50": 12.351339980959892,
+            "http_total_s_p95": 0.5194883910939098,
+            "decode_forwards_total": 320
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.524745952000103,
+            "prefill_language_ms_p50": 79.39945602416992,
+            "prefill_vision_ms_p50": 31.360912322998047,
+            "decode_model_ms_per_actual_forward_p50": 17.24067136645317,
+            "http_total_s_p95": 0.5320542018001561,
+            "decode_forwards_total": 320
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.1483530569821596,
+            "prefill_language_ms_p50": 62.146480560302734,
+            "prefill_vision_ms_p50": 22.363120079040527,
+            "decode_model_ms_per_actual_forward_p50": 12.332071252167225,
+            "http_total_s_p95": 1.15303859077394,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.4114870609996615,
+            "prefill_language_ms_p50": 79.34463882446289,
+            "prefill_vision_ms_p50": 31.376399993896484,
+            "decode_model_ms_per_actual_forward_p50": 17.224488511681557,
+            "http_total_s_p95": 1.418605298750117,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 3.340086044743657,
+            "prefill_language_ms_p50": 239.19922637939453,
+            "prefill_vision_ms_p50": 108.08524703979492,
+            "decode_model_ms_per_actual_forward_p50": 12.78885892033577,
+            "http_total_s_p95": 3.4022094117477537,
+            "decode_forwards_total": 320
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.7151465209999515,
+            "prefill_language_ms_p50": 324.38465881347656,
+            "prefill_vision_ms_p50": 143.73119354248047,
+            "decode_model_ms_per_actual_forward_p50": 17.86200910806656,
+            "http_total_s_p95": 1.7980218252497706,
+            "decode_forwards_total": 320
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 3.66528526507318,
+            "prefill_language_ms_p50": 239.15213012695312,
+            "prefill_vision_ms_p50": 108.07193374633789,
+            "decode_model_ms_per_actual_forward_p50": 12.771363466978073,
+            "http_total_s_p95": 4.048317218758166,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 2.6374374359998,
+            "prefill_language_ms_p50": 322.10023498535156,
+            "prefill_vision_ms_p50": 138.19750213623047,
+            "decode_model_ms_per_actual_forward_p50": 17.856811746954918,
+            "http_total_s_p95": 2.6552339677998136,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    },
+    "fp16_inprocess4_long_control": {
+      "session": {
+        "group": "fp16",
+        "label": "fp16_inprocess4_long_control",
+        "env": {
+          "PROJECT2_LATENCY_EXECUTOR": "uni",
+          "PROJECT2_LATENCY_PREFILL_INTERVAL": "4",
+          "PROJECT2_LATENCY_INPROCESS": "1"
+        }
+      },
+      "verified_source_files": 15,
+      "audit": {
+        "result_sha256": "c8158335ddbfc58b486e56d4470d4e41e48da35fe2c190037f804d16bc9d3e7a",
+        "launch_sha256": "dce83bc9d7f7ae2de1ec9b2a80703aab6133b54da41d9032e4280f07989b854e"
+      },
+      "fixed_cells": {
+        "0_18": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.43469065614044666,
+            "prefill_language_ms_p50": 61.395456314086914,
+            "prefill_vision_ms_p50": 22.367199897766113,
+            "decode_model_ms_per_actual_forward_p50": 12.440815973281861,
+            "http_total_s_p95": 0.43934446331113575,
+            "decode_forwards_total": 200
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.5443458125000689,
+            "prefill_language_ms_p50": 79.47323226928711,
+            "prefill_vision_ms_p50": 31.401535987854004,
+            "decode_model_ms_per_actual_forward_p50": 17.224665641784668,
+            "http_total_s_p95": 0.5712832803501442,
+            "decode_forwards_total": 200
+          }
+        },
+        "0_64": {
+          "images": 2,
+          "prompt_tokens": 701,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.0856868401169777,
+            "prefill_language_ms_p50": 61.610496520996094,
+            "prefill_vision_ms_p50": 22.351360321044922,
+            "decode_model_ms_per_actual_forward_p50": 12.390615537762642,
+            "http_total_s_p95": 1.1072048468515276,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.42059304949953,
+            "prefill_language_ms_p50": 79.45673751831055,
+            "prefill_vision_ms_p50": 31.40390396118164,
+            "decode_model_ms_per_actual_forward_p50": 17.234115704894066,
+            "http_total_s_p95": 1.427312872249877,
+            "decode_forwards_total": 640
+          }
+        },
+        "1_18": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 18,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 0.7730417996644974,
+            "prefill_language_ms_p50": 239.50335693359375,
+            "prefill_vision_ms_p50": 108.49126434326172,
+            "decode_model_ms_per_actual_forward_p50": 12.854489636421203,
+            "http_total_s_p95": 0.790745528973639,
+            "decode_forwards_total": 200
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 0.9267491455002528,
+            "prefill_language_ms_p50": 322.1088104248047,
+            "prefill_vision_ms_p50": 138.10790252685547,
+            "decode_model_ms_per_actual_forward_p50": 17.837190294265746,
+            "http_total_s_p95": 0.9489185392998479,
+            "decode_forwards_total": 200
+          }
+        },
+        "1_64": {
+          "images": 9,
+          "prompt_tokens": 2815,
+          "completion_tokens": 64,
+          "measured_per_device": 10,
+          "input_tensor_hash_matches_upstream": {
+            "input_ids": true,
+            "pixel_values": false
+          },
+          "a6000": {
+            "http_total_s_p50": 1.4318894408643246,
+            "prefill_language_ms_p50": 238.91251373291016,
+            "prefill_vision_ms_p50": 108.81587219238281,
+            "decode_model_ms_per_actual_forward_p50": 12.818498477339745,
+            "http_total_s_p95": 1.4415287414565683,
+            "decode_forwards_total": 640
+          },
+          "rtx4070ti": {
+            "http_total_s_p50": 1.839788944999782,
+            "prefill_language_ms_p50": 322.0423583984375,
+            "prefill_vision_ms_p50": 138.06285095214844,
+            "decode_model_ms_per_actual_forward_p50": 17.832077488303185,
+            "http_total_s_p95": 1.8627065108496936,
+            "decode_forwards_total": 640
+          }
+        }
+      }
+    }
+  },
+  "replay": {
+    "gptq_w4a16_inprocess2": {
+      "a6000": {
+        "requests": 87,
+        "p50_s": 0.7813246548175812,
+        "p95_s": 0.7954676769673824
+      },
+      "rtx4070ti": {
+        "n": 343,
+        "p50": 0.7476382600007128,
+        "p95": 0.7762788902000466
+      },
+      "local_responses_sha256": "2d46a840cb31b4dd0b650bd3e90788b4c80a91bc75090d212971f3566aa97db9",
+      "audit": {
+        "result_sha256": "c9e651718cbea39d71be594deda7be6fc24ffcab86177ba642768817e5365a6c",
+        "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+      },
+      "same_weight_identical_outputs": 87
+    },
+    "awq_w4a16_inprocess2": {
+      "a6000": {
+        "requests": 87,
+        "p50_s": 0.7873564809560776,
+        "p95_s": 0.8022566735744476
+      },
+      "rtx4070ti": {
+        "n": 343,
+        "p50": 0.7479626340000323,
+        "p95": 0.7788906190004127
+      },
+      "local_responses_sha256": "64f60a11915d6d417bffb86a6b129420ac43a04d4fc4d6d22041a028d90d6aeb",
+      "audit": {
+        "result_sha256": "ab42c750e35a69300a294968b11c64b088b2d79efac47898ea46d53dcd9b4d33",
+        "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+      },
+      "same_weight_identical_outputs": 87
+    },
+    "fp16_inprocess2": {
+      "a6000": {
+        "requests": 87,
+        "p50_s": 0.7524158321321011,
+        "p95_s": 0.7718817140907049
+      },
+      "rtx4070ti": {
+        "n": 343,
+        "p50": 0.8933785700000954,
+        "p95": 0.9203618997999911
+      },
+      "local_responses_sha256": "2e93697c0a1d9631632ed73d0349854603dd2be5425a48f5041ad20af0828dbd",
+      "audit": {
+        "result_sha256": "89baef93cb729a94288ea0db6f44cdcad7121ee335b8e57b69e34e6c0f3f2c14",
+        "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+      },
+      "same_weight_identical_outputs": 87
+    },
+    "gptq_w4a16_mp16": {
+      "a6000": {
+        "requests": 87,
+        "p50_s": 2.894234165549278,
+        "p95_s": 3.049634084105492
+      },
+      "rtx4070ti": {
+        "n": 343,
+        "p50": 1.5879017650004243,
+        "p95": 1.6198572092001087
+      },
+      "local_responses_sha256": "c71c793c04b28cf7dbb7ca4b0d2cba7b7ad5f641be77c8c966d5fcab78a23baf",
+      "audit": {
+        "result_sha256": "48448b053588a5815db644c6de2de82071716a85718b4446fb223a81fe574ed8",
+        "launch_sha256": "e5b99f2444210ed36ebe5ec4a462660d01503aeebd0e0996903f8d1ba531b83f"
+      }
+    },
+    "awq_w4a16_mp16": {
+      "a6000": {
+        "requests": 87,
+        "p50_s": 2.833152383565903,
+        "p95_s": 3.308372481167317
+      },
+      "rtx4070ti": {
+        "n": 343,
+        "p50": 1.5847711759997765,
+        "p95": 1.6204484818003038
+      },
+      "local_responses_sha256": "d32351b60e65391780e1316b709ca313af7f9db1b6c777211a36ab4584c90033",
+      "audit": {
+        "result_sha256": "0899760fc8d71ac31f157e46b36b0290d51c6c817f151504648eee2d08f8d021",
+        "launch_sha256": "37a59383c3e1912bb0054b3df90764cdaee0002492653f6e30e29107336b2f62"
+      }
+    },
+    "fp16_mp16": {
+      "a6000": {
+        "requests": 87,
+        "p50_s": 2.971849281340837,
+        "p95_s": 3.291477265954017
+      },
+      "rtx4070ti": {
+        "n": 343,
+        "p50": 1.8675788000000466,
+        "p95": 1.9052131139002084
+      },
+      "local_responses_sha256": "793c6a05f63db9461c33dc91f8f746d57a18520bb671d7f8e44ff74d9bad9c44",
+      "audit": {
+        "result_sha256": "e78e13178b40d9f12f247e86ea64676d3ed884173dcabe020601882f146a4de5",
+        "launch_sha256": "56620a8f69fbbec70b78258639b2094d6cf8713d00a7d942b0448a0d953dceb4"
+      }
+    }
+  },
+  "navigation": {
+    "fp16": {
+      "upstream_same20": {
+        "case_count": 20,
+        "success_count": 11,
+        "spl": 0.44460008779460464,
+        "actual_model_calls": 1035,
+        "request_median_s": 0.9219561090012576,
+        "request_p95_s": 0.9629781006984558,
+        "sampled_whole_card_peak_mib": 11654.0
+      },
+      "local_same20": {
+        "n": 20,
+        "success": 15,
+        "requests": 755,
+        "spl": 0.6581737617057568,
+        "http_p50_s": 0.7685732953250408,
+        "http_p95_s": 0.7973323907703161,
+        "sampled_gpu_peak_mib": 10428
+      },
+      "local_same100": {
+        "n": 100,
+        "success": 72,
+        "requests": 3760,
+        "spl": 0.614056572189553,
+        "http_p50_s": 0.76970174908638,
+        "http_p95_s": 0.798277597129345,
+        "sampled_gpu_peak_mib": 10428
+      },
+      "local_batch_audits": [
+        {
+          "result_sha256": "9df8a5e3aaa97dfa8d9bb1ee7a3896d1b827eb36a452b2b9ff3b20e46bed69ea",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "d4ff06285fbf24a090eb1c149417269aaf0f26d12e0f76c2a4b3b108cb73127d",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "df18aab77acc561fde900ed158630857f4f8ba390468a145e54133564be7ec3b",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "e74ff9b5f0d63e7540a68a38cfc5b32ade0ce7c696b548681b12bff37089a214",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "515ca5e7f36d041656286946a0d7ae60481ed8234423fafddfdd3897801ff756",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "86af3c536d69412d9186b50ee26f2d0e547925522614a4eb2eae38280d6af69d",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "c530db1cc2bc52f3e568a395a048df927cceecdf2e3e70c9b68a2b4cdf825d20",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "9e9946fe6c0d12344e563badccd693fc35c5978f6aba85e00fb3e610170e1400",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        },
+        {
+          "result_sha256": "257322012d101b3f758c9beb16e594b7efe27abacb1141d639da7f1ab9d18b5a",
+          "launch_sha256": "9266f74ef4f5d93ccbc061a645233624302904c69560f9be224fb33f7e13e4a6"
+        }
+      ]
+    },
+    "awq_w4a16": {
+      "upstream_same20": {
+        "case_count": 20,
+        "success_count": 13,
+        "spl": 0.5686283752502491,
+        "actual_model_calls": 939,
+        "request_median_s": 0.768010535999565,
+        "request_p95_s": 0.8026826795005035,
+        "sampled_whole_card_peak_mib": 6551.0
+      },
+      "local_same20": {
+        "n": 20,
+        "success": 12,
+        "requests": 924,
+        "spl": 0.5169931291726796,
+        "http_p50_s": 0.8055454883724451,
+        "http_p95_s": 0.8324484569951892,
+        "sampled_gpu_peak_mib": 5312
+      },
+      "local_same100": {
+        "n": 100,
+        "success": 57,
+        "requests": 4959,
+        "spl": 0.48121268668693945,
+        "http_p50_s": 0.8063777051866055,
+        "http_p95_s": 0.8323918625712394,
+        "sampled_gpu_peak_mib": 5312
+      },
+      "local_batch_audits": [
+        {
+          "result_sha256": "b6f144997eb0450461964ddd0b624ea900c15e706f2ec3c39178feffe445e816",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "d5415c3cdb60a3275ba83cbeb697b68a8f81fa6245e237c71f27975d03d44c0f",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "9bffc15202993edb54e8affc8fd0ad0026f1ba5b787ae3c4fec95a964a97ba68",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "ecc6f9dc37c00e0de6b5d0a41da2040ec8e035c8a9be847a3e192d840b970e05",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "ec4e9e1f01819abbd728c0a2091f597b62b7a66c4d8f3db17f1d80e3b1e4bb71",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "16d0a24d6c2070f1256a2c594232573172e5efeaf9218e363b2adb427ec27d4a",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "47b9b858bf0167f33142d30d4b4d4903c339df9838d94964076a8611c37ea7eb",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "6af6883ca78d3eeaa2f33851450bc11eefcd2c027c03e636a044244715551b15",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        },
+        {
+          "result_sha256": "afca7f63a48e11d7bf1028d28b090e97c24c3919593e7f24c769885954f7989a",
+          "launch_sha256": "d2027ee25e53c88ee8052695100e17a7f07ede7f6410f90a6d9da090fe14f9dc"
+        }
+      ]
+    },
+    "gptq_w4a16": {
+      "upstream_same20": {
+        "case_count": 20,
+        "success_count": 14,
+        "spl": 0.5770788403464838,
+        "actual_model_calls": 949,
+        "request_median_s": 0.7645316019988968,
+        "request_p95_s": 0.8002144777994544,
+        "sampled_whole_card_peak_mib": 6551.0
+      },
+      "local_same20": {
+        "n": 20,
+        "success": 12,
+        "requests": 881,
+        "spl": 0.5300853413182667,
+        "http_p50_s": 0.8050380498170853,
+        "http_p95_s": 0.829524252563715,
+        "sampled_gpu_peak_mib": 5312
+      },
+      "local_same100": {
+        "n": 100,
+        "success": 64,
+        "requests": 4237,
+        "spl": 0.5516894537928692,
+        "http_p50_s": 0.8046920709311962,
+        "http_p95_s": 0.8292330622673034,
+        "sampled_gpu_peak_mib": 5312
+      },
+      "local_batch_audits": [
+        {
+          "result_sha256": "85e3709534c1d6ee44ae410c0217a9e45c0f54c92a03075932576674713f4bba",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "183c74f5f64dfca4cd3e93fdd979ac196039a111b65ed8392bc1682a3f96b22c",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "8fc859e5d5cd1c6499e4a2dbe9d888845df55e11078944b0c276d573057c293b",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "31981e2cb94bf7943daefc38ee92e143fcf1e948a901b5a12c12c504d4d18329",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "83d7126f39e8db890ff69cf3ff6005dbc793c8bd24e5c533ed29a96de4ac7a28",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "1b616425c1fc0f8162de76fe533b76586169fe7661846fd3250cb9195b734c4b",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "4827033441052e91ca10f45416e959129803baab91ea33e44b38fef503603d96",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "63798bb8fa006865681a58e2dfdafbd860bb690a000b365123baf6bbd0741b4d",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        },
+        {
+          "result_sha256": "89aaebfe4553fcc92e64eedaed3751ae49b0bbc7338545848d76291ea2c6badd",
+          "launch_sha256": "71551a7f5c55180f18eba64e833a2fb606e5a6d6ee6f3f3872db6a4ebcce1c65"
+        }
+      ]
+    }
+  },
+  "measurement_protocol": {
+    "fixed": {
+      "http": "nonstream",
+      "warmups_per_cell": 2,
+      "repeats_per_cell": 10,
+      "idle_seconds_outside_http": 1,
+      "samples": {
+        "0": "train_515_step_0",
+        "1": "train_515_step_14"
+      },
+      "cell_key": "<sample_index>_<completion_tokens>",
+      "cells_share_same_material_within_machine": true
+    },
+    "replay": {
+      "episode_ids": [
+        "1250",
+        "159",
+        "1413",
+        "558",
+        "1123",
+        "384"
+      ],
+      "source_policy": "FP16",
+      "completion_tokens": 18,
+      "idle_seconds_outside_http": 0,
+      "local_requests_per_session": 87,
+      "upstream_requests_per_session": 343
+    },
+    "navigation": {
+      "units": "episode / trajectory",
+      "success": "Model STOP without a terminal error at distance_to_goal < 3 m",
+      "http_p95": "Inclusive linear percentile over all actual model requests pooled across the cohort",
+      "whole_gpu_peak_unit": "MiB",
+      "local_same20_is_subset_of_local_same100": true
+    }
+  }
+}

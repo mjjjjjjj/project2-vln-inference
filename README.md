@@ -28,6 +28,7 @@ FP16 与 AWQ/GPTQ 各四种规格（W4A16、W4A8、W4A4、W8A16）均完成同�
 - [343 条匹配回放审计](reports/navigation_latency_replay_native_oldnew_v1_audit_20261120.md)与[结果摘要](reports/navigation_latency_replay_summary_20261120.json)
 - [最终结论与限制](reports/navigation_latency_conclusion_20261121.json)、[原配置及结果凭据归档](setup/reproduction/latency_20261120/archive_manifest.json)
 - [新增入口及复现边界](docs/navigation_reproduction.md#2026年11月量化时延研究归档)
+- [RTX A6000 单卡复现](reports/amax_w4a16_reproduction_20261201.md)沿用这套系统配置。固定九图、18 个输出 token 时，FP16、AWQ W4A16、GPTQ W4A16 的完整 HTTP 中位数分别为 0.754、0.776、0.779 秒。报告另列与上游同 20 条的导航结果及本机同配置百条闭环。
 
 新增 INT8 prefill、视觉缓存和其他 W4 内核候选按各自记录保留失败、未执行或用户停止的状态，不能计为已落地收益。源码、参数、摘要和审计随仓库发布；模型、授权场景、图像张量和完整原始日志按既有约定保留本地。
 
